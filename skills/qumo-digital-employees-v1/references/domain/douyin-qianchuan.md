@@ -2,6 +2,15 @@
 
 Use for Douyin content, Qianchuan advertising, livestreaming, product cards, creator traffic, and ecommerce conversion analysis.
 
+## Optional Market Data Enhancement
+
+For current product, creator, shop, brand, livestream, video/material, or category market signals, read `references/integrations/cmm-api-external-skill.md`. Treat its external data as a third-party market signal, not as Douyin official, Qianchuan account, order-system, or financial truth.
+
+- Keep user-supplied Qianchuan/store data separate from third-party interval data; do not silently mix them in calculations.
+- Use external data to screen, preserve provider ordering, compare official indices, generate hypotheses, and add market context. Do not create exact ranks from interval midpoints; do not force a winner when values share an interval and no comparable index exists.
+- Use precise account/store/order data for ROI, profitability, refund, budget, and scale decisions.
+- Label outputs as `数据验证版` only when the external query actually succeeds; otherwise use `定性版` and mark gaps as `待补数据`.
+
 ## Metric Reading
 - ROI = GMV / spend when both are provided.
 - CTR indicates click intent, not purchase quality.
