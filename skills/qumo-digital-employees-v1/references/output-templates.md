@@ -48,3 +48,16 @@ Use this file only for in-chat previews and collaboration framing. For actual fi
 | PPT / 汇报 / deck / slides | `.pptx` | `.pdf` share version | `deliverables/pptx-structure.md` |
 | 文案修改 / 脚本修改 / 前后对比 | `.docx` | `.xlsx` only for large matrices | `deliverables/docx-report.md` |
 | 临时讨论 / 快速判断 | in-chat preview | file only if requested | this file |
+
+## External Data Note
+
+When `cmm-api` data is used, add a concise note to the deliverable:
+
+```markdown
+数据来源：蝉妈妈 CMM API（用户授权）
+查询周期：YYYY-MM-DD 至 YYYY-MM-DD
+查询时间：YYYY-MM-DD HH:mm 时区
+口径说明：抖音单平台第三方数据；销售额/销量可能为区间或截断值；权限和样本限制见正文。
+```
+
+When the Skill is not installed, unavailable, or declined, label the deliverable `定性版` and mark affected fields `待补数据`. Do not imply that current market data was verified.

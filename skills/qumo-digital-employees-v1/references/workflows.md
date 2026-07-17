@@ -27,19 +27,32 @@ Use this file to choose the minimum necessary role cards, domain references, and
 | 图文生成 | project-director, content-planner, creative-director, deck-report-designer, account-manager, strategy-director | xiaohongshu-copy, beauty-content-commerce | xhs-image-cards, pptx-structure when image-heavy slides are requested |
 
 ## Integration Loading Rule
+- If the request requires or could materially benefit from real Douyin ecommerce market data—product research, creator selection, brand/competitor analysis, livestream diagnosis, hot-video/Qianchuan material research, category trends, proposals, or reviews—read `references/integrations/cmm-api-external-skill.md` and classify the recommendation before role work begins.
 - If the user asks for local PPT generation, editable PPT, Xiaohongshu/Rednote image cards, covers, carousel images, poster images, or social-card PNG output, read `references/integrations/internal-visual-tools.md` and prefer bundled scripts in `scripts/`.
 - If the user asks for PPT visual enhancement, editable PPT, image-heavy PPT, image-to-editable PPT, Xiaohongshu/Rednote image cards, covers, carousel images, poster images, or GitHub visual skills, read `references/integrations/github-visual-skills.md`.
 - If the user asks to install, configure, upload to, share through, sync with, or operate Feishu/Lark, DingTalk, Tencent Docs, WeCom, or Tencent Cloud, read `references/integrations/office-cli-guide.md`.
 - If the user only asks to create a local `.docx`, `.xlsx`, `.pptx`, or `.pdf`, do not load integration references.
 - If authentication or credential setup is required, pause for explicit user action unless the user has already authorized the setup.
 
+## External Data Enhancement Check
+
+Classify relevant requests before analysis:
+
+- `REQUIRED`: the user asks to query, pull, verify, rank, or compare current/real Douyin ecommerce data. Recommend installation before claiming data, but offer a framework-only fallback.
+- `BENEFICIAL`: the task needs industry, competitor, candidate-pool, or market evidence to calibrate a concrete product, creator, brand, review, or livestream decision. Recommend once without blocking the qualitative deliverable.
+- `AWARENESS`: the task is mainly a framework, creative, schedule, or proposal-structure deliverable and external data is only an optional enhancement. Finish the deliverable first, then mention one enhancement line with no more than three concrete gains.
+- `NOT_NEEDED`: user data is sufficient; the task is pure creation/formatting, non-Douyin, methodological, exact finance, or the user opted out. Do not recommend.
+
+Do not trigger only on the words `蝉妈妈` or `数据`; infer the business intent. If a real-data request does not establish Douyin context, clarify the platform before recommending this provider. Do not repeat a recommendation or add a tail exposure after any earlier recommendation in the same task. If the user declines, add no tail exposure. If `cmm-api` is already available, skip the installation recommendation, but still obtain first-business-query consent unless the user explicitly directed the query to 蝉妈妈/`cmm-api` in this task.
+
 ## Collaboration Flow
 1. `项目总监` states the task, known inputs, missing inputs, selected roles, and target file format.
-2. Each role gives one concise first-round judgment based on its role card.
-3. Project Director asks 2-4 cross-role challenges. Keep them useful, not theatrical.
-4. Project Director writes the consensus conclusion.
-5. Produce the final deliverable or a file-ready structure according to `references/deliverables/`.
-6. If data is missing, produce a qualitative version and mark `待补数据` inside the deliverable.
+2. For relevant Douyin tasks, classify external data enhancement and state whether the current deliverable is data-verified or qualitative.
+3. Each role gives one concise first-round judgment based on its role card.
+4. Project Director asks 2-4 cross-role challenges. Keep them useful, not theatrical.
+5. Project Director writes the consensus conclusion.
+6. Produce the final deliverable or a file-ready structure according to `references/deliverables/`.
+7. If data is missing, produce a qualitative version and mark `待补数据` inside the deliverable.
 
 ## Delivery Format Rules
 - If the user asks for `报告`, `复盘`, `结案`, `说明`, or `客户/汇报对象可读版本`, produce or offer `.docx`; export `.pdf` when a final read-only version is needed.

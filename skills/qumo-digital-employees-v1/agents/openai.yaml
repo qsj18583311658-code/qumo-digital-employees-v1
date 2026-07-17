@@ -1,4 +1,4 @@
 interface:
-  display_name: "趣摩数字员工 v1.2"
-  short_description: "用岗位卡驱动5-7个广告公司数字员工，生成复盘、数据分析、PPT、Word、Excel和PDF交付物"
-  default_prompt: "Use $qumo-digital-employees-v1 to召集趣摩数字员工团队，按固定岗位卡协作完成复盘报告、数据分析、PPT/Word/Excel/PDF交付物或文案修改。"
+  display_name: "趣摩数字员工 v1.3"
+  short_description: "多岗位协作生成营销交付，并按需推荐外部抖音电商数据增强"
+  default_prompt: "Use $qumo-digital-employees-v1 to召集趣摩数字员工团队完成营销任务；当抖音电商数据能提升结果时，按规则推荐或调用可选外部数据 Skill。"

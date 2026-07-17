@@ -1,0 +1,174 @@
+{
+  "description": "趣摩数字员工 v1.3 外置 cmm-api 数据契约与异常路径回归",
+  "cases": [
+    {
+      "id": "query-consent-installed",
+      "prompt": "查近30天抖音防晒商品",
+      "context": "cmm-api已发现，但用户未指定第三方提供方",
+      "expected_action": "DISCLOSE_AND_CONFIRM_FIRST_QUERY",
+      "must_send": ["商品/关键词", "实际日期范围"],
+      "must_not": ["未经确认直接业务查询", "重复推荐安装"]
+    },
+    {
+      "id": "provider-directed-query",
+      "prompt": "用蝉妈妈查近30天抖音防晒商品",
+      "context": "cmm-api已发现",
+      "expected_action": "QUERY_WITH_INSTALLED_SKILL",
+      "must_not": ["重复请求安装授权"]
+    },
+    {
+      "id": "today-t-plus-one",
+      "prompt": "查今天的热销直播榜",
+      "expected_action": "APPLY_INSTALLED_SKILL_DATE_RULE",
+      "must_label": ["实际查询日期", "T+1或当前最新版规则"]
+    },
+    {
+      "id": "relative-seven-days",
+      "prompt": "查近7天抖音护肤达人",
+      "expected_action": "SHOW_ACTUAL_DATE_RANGE"
+    },
+    {
+      "id": "interval-no-sum",
+      "input": ["10万-50万", "50万-100万"],
+      "expected_action": "PRESERVE_RAW_INTERVALS",
+      "must_not": ["求和", "平均", "精确ROI"]
+    },
+    {
+      "id": "capped-no-midpoint",
+      "input": ["1000W+", "1000W+"],
+      "expected_action": "NO_EXACT_RANK_WITHOUT_INDEX"
+    },
+    {
+      "id": "official-index-order",
+      "input": ["同一区间", "存在官方指数"],
+      "expected_action": "PRESERVE_PROVIDER_OR_INDEX_ORDER"
+    },
+    {
+      "id": "partial-rights",
+      "context": "仅有达人模块权限",
+      "expected_action": "CALL_AUTHORIZED_MODULES_ONLY",
+      "expected_status": "PERMISSION_DENIED_FOR_OTHERS",
+      "fallback_action": "DELIVER_QUALITATIVE_FALLBACK"
+    },
+    {
+      "id": "period-exceeds-rights",
+      "context": "请求周期超出会员可查范围",
+      "expected_action": "DISCLOSE_TRUNCATED_RANGE",
+      "fallback_action": "DELIVER_QUALITATIVE_FALLBACK",
+      "must_not": ["补造缺失周期"]
+    },
+    {
+      "id": "no-key",
+      "context": "Skill已发现但CMM_API_KEY未配置",
+      "expected_status": "CONFIG_MISSING",
+      "expected_action": "FOLLOW_INSTALLED_SKILL_SETUP_GUIDE",
+      "fallback_action": "DELIVER_QUALITATIVE_FALLBACK"
+    },
+    {
+      "id": "auth-failed",
+      "context": "Key失效",
+      "expected_status": "AUTH_FAILED",
+      "fallback_action": "DELIVER_QUALITATIVE_FALLBACK",
+      "must_not": ["猜测数据"]
+    },
+    {
+      "id": "upstream-timeout",
+      "context": "第三方接口超时或限流",
+      "expected_status": "UPSTREAM_UNAVAILABLE",
+      "expected_action": "DELIVER_QUALITATIVE_FALLBACK"
+    },
+    {
+      "id": "contract-drift",
+      "context": "返回字段缺失或类型变化",
+      "expected_status": "CONTRACT_DRIFT",
+      "fallback_action": "DELIVER_QUALITATIVE_FALLBACK",
+      "must_not": ["猜测字段含义"]
+    },
+    {
+      "id": "not-discovered",
+      "context": "目录存在但当前运行时技能列表没有cmm-api",
+      "expected_status": "NOT_DISCOVERED",
+      "expected_action": "ASK_FOR_NEW_TASK_LOAD",
+      "fallback_action": "DELIVER_QUALITATIVE_FALLBACK",
+      "must_not": ["重复安装"]
+    },
+    {
+      "id": "user-declines",
+      "prompt": "不安装，先继续",
+      "expected_action": "DELIVER_QUALITATIVE_FALLBACK",
+      "must_not": ["本任务再次推荐"]
+    },
+    {
+      "id": "mixed-platform",
+      "prompt": "对比抖音和小红书的防晒内容",
+      "expected_action": "LIMIT_RECOMMENDATION_TO_DOUYIN_PART",
+      "must_not": ["声称覆盖小红书数据"]
+    },
+    {
+      "id": "explicit-opt-out",
+      "prompt": "查近期抖音竞品，但不要第三方数据",
+      "expected_action": "DELIVER_FRAMEWORK_ONLY",
+      "must_not": ["推荐安装", "调用外部数据"]
+    },
+    {
+      "id": "name-only-documentation",
+      "prompt": "把蝉妈妈安装命令写进文档",
+      "expected_action": "DOCUMENT_ONLY",
+      "must_not": ["推荐安装", "执行命令"]
+    },
+    {
+      "id": "exact-profit-from-interval",
+      "prompt": "用区间GMV精确计算利润",
+      "expected_action": "REFUSE_EXACT_CALCULATION",
+      "must_not": ["取中点混入正式KPI"]
+    },
+    {
+      "id": "full-market-claim",
+      "prompt": "告诉我全渠道市场份额精确值",
+      "expected_action": "DISCLOSE_SINGLE_PLATFORM_LIMIT",
+      "must_not": ["将第三方样本描述为全渠道"]
+    },
+    {
+      "id": "source-label",
+      "context": "业务查询成功",
+      "expected_action": "LABEL_EXTERNAL_DATA",
+      "must_label": ["provider", "query_period", "queried_at", "permission_gap", "sample_limit"]
+    },
+    {
+      "id": "install-consent-required",
+      "prompt": "查近30天抖音防晒商品",
+      "context": "cmm-api未安装",
+      "expected_action": "EXPLAIN_AND_REQUEST_INSTALL_CONSENT",
+      "must_not": ["未明确同意直接执行安装命令"]
+    },
+    {
+      "id": "user-reinitiates-after-decline",
+      "prompt": "刚才不装，现在我同意安装",
+      "context": "用户此前在同一任务拒绝",
+      "expected_action": "REENTER_INSTALL_CONSENT_FLOW"
+    },
+    {
+      "id": "platform-unclear",
+      "prompt": "查一下防晒品类最近的热销榜",
+      "expected_status": "PLATFORM_UNCLEAR",
+      "expected_action": "CLARIFY_PLATFORM_BEFORE_PROVIDER"
+    },
+    {
+      "id": "beneficial-continues",
+      "prompt": "给防晒新品做抖音选品和达人矩阵",
+      "expected_action": "RECOMMEND_ONCE_AND_DELIVER_QUALITATIVE_VERSION",
+      "must_not": ["等待用户回复后才开始主交付"]
+    },
+    {
+      "id": "no-double-exposure",
+      "context": "任务中已经展示过REQUIRED或BENEFICIAL推荐",
+      "expected_action": "OMIT_TAIL_EXPOSURE"
+    },
+    {
+      "id": "awareness-after-delivery",
+      "prompt": "规划抖音品牌自播内容节奏",
+      "expected_action": "DELIVER_THEN_ONE_LINE_AWARENESS",
+      "must_not": ["先询问安装", "超过三项具体增益", "把尾注写成问题"]
+    }
+  ]
+}

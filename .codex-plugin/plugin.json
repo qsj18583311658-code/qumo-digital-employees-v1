@@ -1,7 +1,7 @@
 {
   "name": "qumo-digital-employees",
-  "version": "0.1.0",
-  "description": "面向美妆时尚内容电商团队的多岗位数字员工插件。",
+  "version": "0.2.0+codex.20260717024707",
+  "description": "面向美妆时尚内容电商团队的多岗位数字员工插件，支持按需接入外部抖音电商数据 Skill。",
   "author": {
     "name": "趣摩文化",
     "url": "https://github.com/qsj18583311658-code"
@@ -16,13 +16,15 @@
     "beauty",
     "fashion",
     "pptx",
-    "xiaohongshu"
+    "xiaohongshu",
+    "douyin",
+    "ecommerce-data"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "趣摩数字员工",
-    "shortDescription": "美妆时尚内容电商团队的多岗位数字员工。",
-    "longDescription": "趣摩数字员工把策略、数据、内容、创意、投放、客户和报告设计等固定岗位组织成一套 Codex 协作工作流，用于复盘报告、数据分析、PPT 汇报、小红书图文卡片和文案优化等业务交付。",
+    "shortDescription": "美妆时尚内容电商数字员工，支持可选外部数据增强。",
+    "longDescription": "趣摩数字员工把策略、数据、内容、创意、投放、客户和报告设计等固定岗位组织成一套 Codex 协作工作流，用于复盘报告、数据分析、PPT 汇报、小红书图文卡片和文案优化；在相关抖音电商任务中还能按需推荐并接入用户授权的外部数据 Skill。",
     "developerName": "趣摩文化",
     "category": "Productivity",
     "capabilities": [
@@ -31,7 +33,7 @@
     ],
     "websiteURL": "https://github.com/qsj18583311658-code/qumo-digital-employees-v1",
     "defaultPrompt": [
-      "用趣摩数字员工做一个618美妆复盘",
+      "用趣摩数字员工做抖音竞品分析，按需推荐数据增强",
       "生成一套小红书图文卡片",
       "把这个复盘整理成PPT"
     ],
